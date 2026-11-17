@@ -6,130 +6,130 @@ Este documento define las reglas de trabajo para el repositorio.
 
 ### `Main`
 
-Contiene las versiones estables del proyecto. No se debe trabajar directamente en esta rama. Los cambios llegan a `Main` mediante un Pull Request desde `Develop`.
+Contiene las versiones estables del proyecto.
+
+- No se trabaja directamente sobre esta rama.
+- Recibe cambios únicamente desde `Develop`.
+- Se actualiza cuando existe una entrega estable.
 
 ### `Develop`
 
-Es la rama de integración. Todas las ramas de trabajo deben crearse desde una versión actualizada de `Develop` y regresar a ella mediante un Pull Request.
+Es la rama principal de integración.
+
+- Todas las ramas de trabajo se crean desde `Develop`.
+- Todos los Pull Requests de tareas apuntan hacia `Develop`.
+- No se deben hacer cambios directamente, excepto ajustes administrativos acordados por el equipo.
 
 ## Iniciales del colaborador
 
-Las siglas se forman con:
+Las iniciales se forman con:
 
 1. La primera letra del primer nombre.
 2. La primera letra del primer apellido.
 3. La primera letra del segundo apellido.
 
-Ejemplo:
+Ejemplos:
 
 ```text
 Samuel Rivadeneira Alcivar → SRA
+Antonella Rendón Orozco    → ARO
 ```
-
-Cada integrante debe utilizar sus propias iniciales al nombrar sus ramas.
 
 ## Nombres de ramas
 
 Formato:
 
 ```text
-<INICIALES>_<TIPO>/<NombreEnPascalCase>
+<INICIALES>/<NombreDeLaTarea>
 ```
 
-Tipos permitidos:
+El nombre de la tarea debe:
 
-```text
-Feat
-Fix
-Bug
-```
+- Estar escrito en inglés.
+- Utilizar PascalCase.
+- No contener espacios.
+- No contener guiones.
+- Describir una sola tarea.
 
 Ejemplos:
 
 ```text
-SRA_Feat/InitialFrontendSetup
-SRA_Fix/FormValidation
-SRA_Bug/CourseStatus
+ARO/FirstIssue
+SRA/CourseList
+SRA/CourseForm
+ARO/BootstrapSetup
 ```
 
-Reglas:
+## Crear una rama
 
-- Utilizar las iniciales del primer nombre y los dos apellidos.
-- Escribir el tipo como `Feat`, `Fix` o `Bug`.
-- Escribir el nombre descriptivo en inglés.
-- Utilizar PascalCase en el nombre descriptivo.
-- No utilizar espacios ni guiones en el nombre descriptivo.
-- Cada rama debe atender una sola tarea.
-
-## Commits
-
-Los mensajes deben estar escritos en inglés y comenzar con uno de estos prefijos en minúsculas:
-
-```text
-feat:
-fix:
-bug:
-```
-
-Ejemplos:
-
-```text
-feat: initialize Angular frontend
-feat: add Bootstrap theme variables
-fix: correct course form validation
-bug: resolve incorrect course status
-```
-
-Cada commit debe representar un cambio coherente. Se deben evitar mensajes genéricos como `changes`, `update` o `fix`.
-
-## Flujo de trabajo
-
-Actualizar `Develop` antes de comenzar:
+Primero se debe actualizar `Develop`:
 
 ```bash
 git switch Develop
 git pull origin Develop
 ```
 
-Crear una rama de trabajo:
+Después se crea la rama:
 
 ```bash
-git switch -c SRA_Feat/InitialFrontendSetup
+git switch -c ARO/FirstIssue
 ```
 
-Publicarla:
+Y se publica:
 
 ```bash
-git push -u origin SRA_Feat/InitialFrontendSetup
+git push -u origin ARO/FirstIssue
 ```
 
-Destinos de los Pull Requests:
+## Commits
+
+Los mensajes de commit deben:
+
+- Estar escritos en inglés.
+- Describir claramente el cambio.
+- Comenzar con un verbo en presente.
+- Representar un cambio coherente.
+- Evitar mensajes genéricos como `changes`, `update` o `things`.
+
+Ejemplos:
 
 ```text
-<INICIALES>_Feat/* → Develop
-<INICIALES>_Fix/*  → Develop
-<INICIALES>_Bug/*  → Develop
-Develop            → Main
+Initialize Angular frontend
+Configure Bootstrap global styles
+Add global color tokens
+Correct Bootstrap stylesheet order
 ```
 
-Las ramas de trabajo nunca deben apuntar directamente hacia `Main`.
-
-## Después del merge
-
-- Eliminar la rama de trabajo que ya fue integrada.
-- Actualizar la rama local `Develop`.
-- No continuar trabajando en una rama ya integrada.
-- Crear cada nueva rama desde `Develop`.
-- Después de promover `Develop` hacia `Main`, volver a alinear `Develop` con `Main` mediante fast-forward.
-
 ## Pull Requests
+
+Las ramas de trabajo apuntan hacia `Develop`:
+
+```text
+ARO/FirstIssue → Develop
+SRA/CourseList → Develop
+```
+
+Para una entrega estable:
+
+```text
+Develop → Main
+```
+
+Una rama de trabajo nunca debe apuntar directamente hacia `Main`.
 
 Cada Pull Request debe:
 
 - Tener como base la rama correcta.
-- Describir claramente los cambios.
+- Describir los cambios realizados.
 - Relacionar el Issue correspondiente.
 - Compilar sin errores.
-- Respetar las convenciones de ramas y commits.
 - No incluir cambios fuera del alcance de la tarea.
 - Ser revisado antes de integrarse.
+
+## Después del merge
+
+- Eliminar la rama de trabajo integrada.
+- Actualizar `Develop`.
+- No reutilizar una rama ya integrada.
+- Crear una nueva rama para cada tarea.
+- Después de promover `Develop` hacia `Main`, volver a alinear ambas ramas.
