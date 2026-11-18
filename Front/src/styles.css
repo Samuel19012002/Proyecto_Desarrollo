@@ -1,0 +1,37 @@
+:root {
+  --color-bg: #050505;
+  --color-surface: #0d0d0d;
+  --color-surface-raised: #151515;
+
+  --color-primary: #b7ff2a;
+  --color-primary-hover: #9fe61d;
+  --color-primary-dark: #6f9b12;
+
+  --color-text: #f5f5f0;
+  --color-text-muted: #a5a5a0;
+
+  --color-border: #737373;
+  --color-border-subtle: #292929;
+
+  --color-success: #b7ff2a;
+  --color-warning: #f2c94c;
+  --color-danger: #ff4d4f;
+
+  --bs-body-bg: var(--color-bg);
+  --bs-body-color: var(--color-text);
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 183, 255, 42;
+  --bs-warning: var(--color-warning);
+  --bs-danger: var(--color-danger);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}/* You can add global styles to this file, and also import other style files */
