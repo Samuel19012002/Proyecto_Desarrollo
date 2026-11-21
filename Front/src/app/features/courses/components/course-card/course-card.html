@@ -1,0 +1,22 @@
+<article
+  class="course-card"
+  [class.course-card-selected]="selected()"
+  tabindex="0"
+  role="button"
+  (click)="selectCourse.emit(course())"
+  (keydown.enter)="selectCourse.emit(course())"
+>
+  @if (selected()) {
+    <span class="selected-label">Seleccionado</span>
+  }
+  <span class="course-id">{{ formattedId(course().id) }}</span>
+  <span class="divider" aria-hidden="true"></span>
+  <div class="course-content">
+    <h3>{{ course().name }}</h3>
+    <p>{{ course().teacher }}</p>
+    <div class="course-meta">
+      <app-status-badge [active]="course().isActive" />
+      <span class="detail-link">Ver detalles <span aria-hidden="true">→</span></span>
+    </div>
+  </div>
+</article>

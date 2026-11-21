@@ -1,0 +1,15 @@
+@NodoCursosApi_HostAddress = http://localhost:5080
+
+GET {{NodoCursosApi_HostAddress}}/api/cursos
+Accept: application/json
+
+###
+
+POST {{NodoCursosApi_HostAddress}}/api/cursos
+Content-Type: application/json
+
+{
+  "name": "Fundamentos de Angular",
+  "teacher": "Ing. Sofía Vega",
+  "isActive": true
+}

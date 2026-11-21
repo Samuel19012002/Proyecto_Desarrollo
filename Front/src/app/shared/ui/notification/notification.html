@@ -1,0 +1,7 @@
+@if (notification.message(); as message) {
+  <div class="notification" [class.notification-error]="message.kind === 'error'" role="status">
+    <span class="notification-icon" aria-hidden="true">{{ message.kind === 'success' ? '✓' : '!' }}</span>
+    <span>{{ message.text }}</span>
+    <button type="button" (click)="notification.dismiss()" aria-label="Cerrar notificación">×</button>
+  </div>
+}

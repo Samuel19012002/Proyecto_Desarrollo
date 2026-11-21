@@ -1,0 +1,25 @@
+<aside class="detail-panel" aria-label="Detalle del curso">
+  <div class="detail-heading">
+    <span>Detalle / ID {{ formattedId(course().id) }}</span>
+    <button type="button" (click)="closeDetail.emit()" aria-label="Cerrar detalle">×</button>
+  </div>
+
+  <div class="detail-body">
+    <h2>{{ course().name }}</h2>
+    <p>Docente <span>·</span> {{ course().teacher }}</p>
+    <app-status-badge [active]="course().isActive" />
+  </div>
+
+  <div class="detail-row">
+    <strong>Modalidad</strong>
+    <span>· Presencial</span>
+  </div>
+
+  <div class="detail-actions">
+    <a class="button button-primary" [routerLink]="['/courses', course().id, 'edit']">Editar curso</a>
+    <button class="button button-outline" type="button" (click)="changeStatus.emit(course())">
+      {{ course().isActive ? 'Desactivar curso' : 'Activar curso' }}
+    </button>
+    <button class="button button-danger" type="button" (click)="deleteCourse.emit(course())">Eliminar</button>
+  </div>
+</aside>
