@@ -1,49 +1,55 @@
-<div class="page-shell">
+<div class="page-shell container-fluid">
   <section class="hero">
     <h1>Encuentra. Gestiona. <span>Aprende.</span></h1>
     <p>Consulta y administra la oferta académica desde un solo lugar.</p>
   </section>
 
-  <div class="search-row">
-    <form class="search-box" (ngSubmit)="search()">
+  <div class="search-row row g-3 align-items-center">
+    <div class="col-12 col-lg-8">
+    <form class="search-box input-group" (ngSubmit)="search()">
       <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
       <input
+        class="form-control"
         type="search"
         name="search"
         [(ngModel)]="searchTerm"
         placeholder="Buscar por ID, curso o docente..."
         aria-label="Buscar cursos"
       />
-      <button type="submit">Enter</button>
+      <button class="btn btn-outline-light" type="submit">Enter</button>
     </form>
-    <p><strong>{{ courses().length }}</strong> {{ courses().length === 1 ? 'curso encontrado' : 'cursos encontrados' }}</p>
+    </div>
+    <p class="search-count col-12 col-lg-4"><strong>{{ courses().length }}</strong> {{ courses().length === 1 ? 'curso encontrado' : 'cursos encontrados' }}</p>
   </div>
 
-  <div class="content-layout" [class.with-detail]="selectedCourse()">
-    <section class="course-section">
+  <div class="content-layout row g-4" [class.with-detail]="selectedCourse()">
+    <section class="course-section col-12" [class.col-xl-8]="selectedCourse()">
       <h2>Todos los cursos</h2>
 
       @if (loading()) {
-        <div class="state-message"><span class="loader"></span> Cargando cursos...</div>
+        <div class="state-message alert alert-secondary"><span class="loader spinner-border" aria-hidden="true"></span> Cargando cursos...</div>
       } @else if (error()) {
-        <div class="state-message state-error">
+        <div class="state-message state-error alert alert-danger" role="alert">
           <strong>No pudimos conectar con la API.</strong>
           <span>Comprueba que el backend esté ejecutándose en el puerto 5080.</span>
-          <button class="button button-outline" type="button" (click)="search()">Reintentar</button>
+          <button class="button button-outline btn btn-outline-primary" type="button" (click)="search()">Reintentar</button>
         </div>
       } @else if (courses().length === 0) {
-        <div class="state-message">
+        <div class="state-message alert alert-secondary">
           <strong>No hay cursos que coincidan con la búsqueda.</strong>
           <span>Prueba con otro nombre, docente o identificador.</span>
         </div>
       } @else {
-        <div class="course-grid">
+        <div class="course-grid row g-3">
           @for (course of courses(); track course.id) {
-            <app-course-card
-              [course]="course"
-              [selected]="selectedCourse()?.id === course.id"
-              (selectCourse)="select($event)"
-            />
+            <div class="col-12 col-md-6 d-flex">
+              <app-course-card
+                class="d-block w-100"
+                [course]="course"
+                [selected]="selectedCourse()?.id === course.id"
+                (selectCourse)="select($event)"
+              />
+            </div>
           }
         </div>
       }
@@ -51,6 +57,7 @@
 
     @if (selectedCourse(); as course) {
       <app-course-detail
+        class="col-12 col-xl-4"
         [course]="course"
         (closeDetail)="selectedCourse.set(null)"
         (changeStatus)="toggleStatus($event)"

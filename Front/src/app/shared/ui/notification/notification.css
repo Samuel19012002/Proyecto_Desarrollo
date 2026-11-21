@@ -31,7 +31,7 @@
 
 .notification-error .notification-icon { background: var(--color-danger); color: white; }
 
-button {
+button:not(.btn-close) {
   background: transparent;
   border: 0;
   color: var(--color-text);
@@ -39,3 +39,5 @@ button {
   line-height: 1;
   margin-left: auto;
 }
+
+.btn-close { margin-left: auto; opacity: 1; }

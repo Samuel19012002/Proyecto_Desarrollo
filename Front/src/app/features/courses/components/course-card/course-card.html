@@ -1,5 +1,5 @@
 <article
-  class="course-card"
+  class="course-card card h-100"
   [class.course-card-selected]="selected()"
   tabindex="0"
   role="button"
@@ -7,7 +7,7 @@
   (keydown.enter)="selectCourse.emit(course())"
 >
   @if (selected()) {
-    <span class="selected-label">Seleccionado</span>
+    <span class="selected-label badge text-bg-primary">Seleccionado</span>
   }
   <span class="course-id">{{ formattedId(course().id) }}</span>
   <span class="divider" aria-hidden="true"></span>
