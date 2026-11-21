@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-status-badge',
-  template: `<span class="status" [class.status-inactive]="!active()">{{ active() ? 'Activo' : 'Inactivo' }}</span>`,
+  template: `<span class="status badge rounded-pill" [class.status-inactive]="!active()">{{ active() ? 'Activo' : 'Inactivo' }}</span>`,
   styles: `
     .status {
       border: 1px solid var(--color-primary);

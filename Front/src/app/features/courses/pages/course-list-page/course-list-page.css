@@ -17,10 +17,6 @@
 .hero p { color: var(--color-text-muted); font-size: clamp(1rem, 2vw, 1.2rem); margin: 0.7rem 0 1.6rem; }
 
 .search-row {
-  align-items: center;
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: minmax(0, 2fr) minmax(190px, 1fr);
   margin-bottom: 2rem;
 }
 
@@ -72,7 +68,7 @@
   text-transform: uppercase;
 }
 
-.search-row > p {
+.search-count {
   border-left: 1px solid var(--color-border);
   color: var(--color-text-muted);
   font-size: 1rem;
@@ -80,12 +76,10 @@
   padding: 1rem 1.5rem;
 }
 
-.search-row > p strong { color: var(--color-text); }
+.search-count strong { color: var(--color-text); }
 
-.content-layout { display: grid; gap: 1.5rem; }
-.content-layout.with-detail { grid-template-columns: minmax(0, 2fr) minmax(290px, 1fr); }
 .course-section h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 950; margin: 0 0 1.25rem; }
-.course-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.course-grid app-course-card { min-width: 0; }
 
 .state-message {
   align-items: center;
@@ -116,14 +110,11 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 1080px) {
-  .content-layout.with-detail { grid-template-columns: 1fr; }
   app-course-detail { grid-row: 1; }
 }
 
 @media (max-width: 720px) {
   .page-shell { padding-inline: 1rem; }
-  .search-row { grid-template-columns: 1fr; gap: 0.5rem; }
-  .search-row > p { border-left: 0; padding: 0.5rem 0; }
-  .course-grid { grid-template-columns: 1fr; }
+  .search-count { border-left: 0; padding: 0.5rem 0; }
   .search-box button { display: none; }
 }

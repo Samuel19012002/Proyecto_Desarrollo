@@ -1,9 +1,7 @@
 .app-header {
   align-items: center;
   border-bottom: 1px solid var(--color-border);
-  display: grid;
   gap: 1.5rem;
-  grid-template-columns: 1fr auto 1fr;
   margin: 0 auto;
   max-width: var(--content-width);
   min-height: 76px;
@@ -17,7 +15,6 @@
   font-size: 1.45rem;
   font-weight: 900;
   gap: 0.75rem;
-  justify-self: start;
   text-decoration: none;
 }
 
@@ -42,11 +39,10 @@
   margin: 0 0.6rem;
 }
 
-.header-action { justify-self: end; }
+.header-action { margin-left: auto; }
 
 @media (max-width: 760px) {
   .app-header {
-    grid-template-columns: 1fr auto;
     min-height: 70px;
     padding-inline: 1rem;
   }

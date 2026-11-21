@@ -1,5 +1,6 @@
-<div class="form-page">
-  <section class="intro-panel">
+<div class="form-page container-fluid">
+  <div class="row g-4 g-xl-5">
+  <section class="intro-panel col-12 col-lg-5">
     <h1>{{ isEditing() ? 'Edita el' : 'Crea un nuevo' }} <span>curso<em>.</em></span></h1>
     <p>
       {{ isEditing()
@@ -14,24 +15,25 @@
     </ol>
   </section>
 
-  <section class="form-card">
+  <section class="form-card card col-12 col-lg-7">
     <div class="form-heading">
       <span>{{ isEditing() ? 'Editar registro' : 'Nuevo registro' }} / Curso</span>
       <a routerLink="/courses">Volver a cursos <span aria-hidden="true">→</span></a>
     </div>
 
     @if (loading()) {
-      <div class="form-state"><span class="loader"></span> Cargando información...</div>
+      <div class="form-state alert alert-secondary"><span class="loader spinner-border" aria-hidden="true"></span> Cargando información...</div>
     } @else if (loadError()) {
-      <div class="form-state form-error">
+      <div class="form-state form-error alert alert-danger" role="alert">
         <strong>No encontramos el curso solicitado.</strong>
-        <a class="button button-outline" routerLink="/courses">Volver al listado</a>
+        <a class="button button-outline btn btn-outline-primary" routerLink="/courses">Volver al listado</a>
       </div>
     } @else {
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-        <div class="field">
-          <label for="course-name">Nombre del curso</label>
+        <div class="field mb-3">
+          <label class="form-label" for="course-name">Nombre del curso</label>
           <input
+            class="form-control"
             id="course-name"
             type="text"
             formControlName="name"
@@ -40,13 +42,14 @@
             [attr.aria-invalid]="fieldHasError('name')"
           />
           @if (fieldHasError('name')) {
-            <small>Ingresa un nombre de al menos 3 caracteres.</small>
+            <small class="invalid-feedback d-block">Ingresa un nombre de al menos 3 caracteres.</small>
           }
         </div>
 
-        <div class="field">
-          <label for="course-teacher">Docente</label>
+        <div class="field mb-3">
+          <label class="form-label" for="course-teacher">Docente</label>
           <input
+            class="form-control"
             id="course-teacher"
             type="text"
             formControlName="teacher"
@@ -55,17 +58,16 @@
             [attr.aria-invalid]="fieldHasError('teacher')"
           />
           @if (fieldHasError('teacher')) {
-            <small>Ingresa el nombre del docente.</small>
+            <small class="invalid-feedback d-block">Ingresa el nombre del docente.</small>
           }
         </div>
 
-        <label class="status-control" for="course-status">
+        <label class="status-control form-check form-switch" for="course-status">
           <span>
             <strong>Curso activo</strong>
             <small>Visible en la oferta académica</small>
           </span>
-          <input id="course-status" type="checkbox" formControlName="isActive" />
-          <span class="toggle" aria-hidden="true"></span>
+          <input class="form-check-input" id="course-status" type="checkbox" formControlName="isActive" />
         </label>
 
         <div class="preview-section">
@@ -81,15 +83,16 @@
           </article>
         </div>
 
-        <div class="form-actions">
-          <button class="button button-primary" type="submit" [disabled]="saving()">
+        <div class="form-actions d-grid gap-3 d-sm-flex">
+          <button class="button button-primary btn btn-primary flex-grow-1" type="submit" [disabled]="saving()">
             {{ saving() ? 'Guardando...' : (isEditing() ? 'Guardar cambios' : 'Guardar curso') }}
           </button>
-          <a class="button button-outline" routerLink="/courses">Cancelar</a>
+          <a class="button button-outline btn btn-outline-primary flex-grow-1" routerLink="/courses">Cancelar</a>
         </div>
 
         <p class="endpoint-label">{{ isEditing() ? 'PUT' : 'POST' }} /api/cursos{{ isEditing() ? '/' + courseId() : '' }}</p>
       </form>
     }
   </section>
+  </div>
 </div>

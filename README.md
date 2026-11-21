@@ -40,6 +40,10 @@ npm start
 
 Abre `http://localhost:4200`. La API se ejecuta en `http://localhost:5080`.
 
+## Bootstrap
+
+El frontend utiliza Bootstrap 5.3 como base visual y responsiva. La implementación incluye su grid (`container-fluid`, `row` y `col-*`), utilidades flexibles y de espaciado, formularios, botones, alertas, badges, cards, switches y spinners. Los estilos propios de NODO extienden estos componentes mediante los tokens definidos en `Front/src/styles.css`.
+
 ## Flujo de ramas
 
 Consulta [CONTRIBUTING.md](CONTRIBUTING.md) antes de comenzar una tarea.
