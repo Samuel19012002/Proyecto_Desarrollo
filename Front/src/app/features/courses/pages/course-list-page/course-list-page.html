@@ -1,0 +1,71 @@
+<div class="page-shell">
+  <section class="hero">
+    <h1>Encuentra. Gestiona. <span>Aprende.</span></h1>
+    <p>Consulta y administra la oferta académica desde un solo lugar.</p>
+  </section>
+
+  <div class="search-row">
+    <form class="search-box" (ngSubmit)="search()">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+      <input
+        type="search"
+        name="search"
+        [(ngModel)]="searchTerm"
+        placeholder="Buscar por ID, curso o docente..."
+        aria-label="Buscar cursos"
+      />
+      <button type="submit">Enter</button>
+    </form>
+    <p><strong>{{ courses().length }}</strong> {{ courses().length === 1 ? 'curso encontrado' : 'cursos encontrados' }}</p>
+  </div>
+
+  <div class="content-layout" [class.with-detail]="selectedCourse()">
+    <section class="course-section">
+      <h2>Todos los cursos</h2>
+
+      @if (loading()) {
+        <div class="state-message"><span class="loader"></span> Cargando cursos...</div>
+      } @else if (error()) {
+        <div class="state-message state-error">
+          <strong>No pudimos conectar con la API.</strong>
+          <span>Comprueba que el backend esté ejecutándose en el puerto 5080.</span>
+          <button class="button button-outline" type="button" (click)="search()">Reintentar</button>
+        </div>
+      } @else if (courses().length === 0) {
+        <div class="state-message">
+          <strong>No hay cursos que coincidan con la búsqueda.</strong>
+          <span>Prueba con otro nombre, docente o identificador.</span>
+        </div>
+      } @else {
+        <div class="course-grid">
+          @for (course of courses(); track course.id) {
+            <app-course-card
+              [course]="course"
+              [selected]="selectedCourse()?.id === course.id"
+              (selectCourse)="select($event)"
+            />
+          }
+        </div>
+      }
+    </section>
+
+    @if (selectedCourse(); as course) {
+      <app-course-detail
+        [course]="course"
+        (closeDetail)="selectedCourse.set(null)"
+        (changeStatus)="toggleStatus($event)"
+        (deleteCourse)="courseToDelete.set($event)"
+      />
+    }
+  </div>
+</div>
+
+@if (courseToDelete(); as course) {
+  <app-confirm-dialog
+    title="¿Eliminar este curso?"
+    [message]="'Esta acción eliminará “' + course.name + '” de la oferta académica y no se puede deshacer.'"
+    confirmLabel="Eliminar curso"
+    (confirmed)="confirmDelete()"
+    (cancelled)="courseToDelete.set(null)"
+  />
+}

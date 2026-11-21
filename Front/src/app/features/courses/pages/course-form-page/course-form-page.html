@@ -1,0 +1,95 @@
+<div class="form-page">
+  <section class="intro-panel">
+    <h1>{{ isEditing() ? 'Edita el' : 'Crea un nuevo' }} <span>curso<em>.</em></span></h1>
+    <p>
+      {{ isEditing()
+        ? 'Actualiza la información del curso y mantén la oferta académica al día.'
+        : 'Completa la información para incorporarlo a la oferta académica.' }}
+    </p>
+
+    <ol class="step-list" aria-label="Pasos del formulario">
+      <li class="active"><span>01</span><strong>Datos básicos</strong></li>
+      <li><span>02</span><strong>Estado</strong></li>
+      <li><span>03</span><strong>Confirmar</strong></li>
+    </ol>
+  </section>
+
+  <section class="form-card">
+    <div class="form-heading">
+      <span>{{ isEditing() ? 'Editar registro' : 'Nuevo registro' }} / Curso</span>
+      <a routerLink="/courses">Volver a cursos <span aria-hidden="true">→</span></a>
+    </div>
+
+    @if (loading()) {
+      <div class="form-state"><span class="loader"></span> Cargando información...</div>
+    } @else if (loadError()) {
+      <div class="form-state form-error">
+        <strong>No encontramos el curso solicitado.</strong>
+        <a class="button button-outline" routerLink="/courses">Volver al listado</a>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label for="course-name">Nombre del curso</label>
+          <input
+            id="course-name"
+            type="text"
+            formControlName="name"
+            maxlength="100"
+            placeholder="Ej. Fundamentos de Angular"
+            [attr.aria-invalid]="fieldHasError('name')"
+          />
+          @if (fieldHasError('name')) {
+            <small>Ingresa un nombre de al menos 3 caracteres.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="course-teacher">Docente</label>
+          <input
+            id="course-teacher"
+            type="text"
+            formControlName="teacher"
+            maxlength="100"
+            placeholder="Ej. Ing. Sofía Vega"
+            [attr.aria-invalid]="fieldHasError('teacher')"
+          />
+          @if (fieldHasError('teacher')) {
+            <small>Ingresa el nombre del docente.</small>
+          }
+        </div>
+
+        <label class="status-control" for="course-status">
+          <span>
+            <strong>Curso activo</strong>
+            <small>Visible en la oferta académica</small>
+          </span>
+          <input id="course-status" type="checkbox" formControlName="isActive" />
+          <span class="toggle" aria-hidden="true"></span>
+        </label>
+
+        <div class="preview-section">
+          <span class="section-label">Vista previa</span>
+          <article class="course-preview">
+            <span class="preview-id">{{ previewId() }}</span>
+            <span class="preview-divider"></span>
+            <div>
+              <h2>{{ form.controls.name.value || 'Nombre del curso' }}</h2>
+              <p>{{ form.controls.teacher.value || 'Nombre del docente' }}</p>
+            </div>
+            <app-status-badge [active]="form.controls.isActive.value" />
+          </article>
+        </div>
+
+        <div class="form-actions">
+          <button class="button button-primary" type="submit" [disabled]="saving()">
+            {{ saving() ? 'Guardando...' : (isEditing() ? 'Guardar cambios' : 'Guardar curso') }}
+          </button>
+          <a class="button button-outline" routerLink="/courses">Cancelar</a>
+        </div>
+
+        <p class="endpoint-label">{{ isEditing() ? 'PUT' : 'POST' }} /api/cursos{{ isEditing() ? '/' + courseId() : '' }}</p>
+      </form>
+    }
+  </section>
+</div>

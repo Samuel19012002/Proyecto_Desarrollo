@@ -1,31 +1,8 @@
-<div class="container py-5">
-  <h1 class="mb-4" style="color: var(--color-primary)">Prueba de Bootstrap y paleta</h1>
+<app-header />
 
-  <div class="d-flex gap-2 mb-4">
-    <button class="btn btn-primary">Primary</button>
-    <button class="btn btn-warning">Warning</button>
-    <button class="btn btn-danger">Danger</button>
-  </div>
+<main class="app-main">
+  <router-outlet />
+</main>
 
-  <div class="row g-3 mb-4">
-    <div class="col-md-4">
-      <div class="p-3 rounded" style="background: var(--color-surface); border: 1px solid var(--color-border-subtle)">
-        Surface
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="p-3 rounded" style="background: var(--color-surface-raised); border: 1px solid var(--color-border)">
-        Surface raised
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="p-3 rounded" style="background: var(--color-primary); color: var(--color-bg)">
-        Primary
-      </div>
-    </div>
-  </div>
-
-  <p style="color: var(--color-text-muted)">Texto atenuado (muted)</p>
-</div>
-
-<router-outlet />
+<app-notification />
+<app-footer />
